@@ -1,0 +1,12 @@
+CREATE TABLE Categories ("category" TEXT UNIQUE, "row_id" INTEGER PRIMARY KEY);
+CREATE TABLE Products ("key" TEXT UNIQUE, "title" TEXT, "category" TEXT REFERENCES Categories("category"), "row_id" INTEGER PRIMARY KEY);
+CREATE TABLE DimDate ("date" TEXT UNIQUE, "year" INTEGER, "month" TEXT, "row_id" INTEGER PRIMARY KEY);
+CREATE INDEX dt_DimDate ON DimDate(date);
+CREATE TABLE ProductPriceHistory ("source" TEXT, "timestamp" TEXT, "upc" TEXT, "title" TEXT, "category" TEXT, "raw_price" TEXT, "rating" INTEGER, "stock" INTEGER, "url" TEXT, "excluding" TEXT, "tax" TEXT, "availability_raw" TEXT, "description" REAL, "reviews" REAL, "date" TEXT REFERENCES DimDate("date"), "gbp" REAL, "availability" TEXT, "change" REAL, "alert" INTEGER, "outlier" INTEGER, "segment" TEXT, "key" TEXT REFERENCES Products("key"), "row_id" INTEGER PRIMARY KEY);
+CREATE INDEX dt_ProductPriceHistory ON ProductPriceHistory(date);
+CREATE TABLE ProductAvailabilityHistory ("key" TEXT REFERENCES Products("key"), "date" TEXT REFERENCES DimDate("date"), "stock" INTEGER, "availability" TEXT, "row_id" INTEGER PRIMARY KEY);
+CREATE INDEX dt_ProductAvailabilityHistory ON ProductAvailabilityHistory(date);
+CREATE TABLE ScrapingRuns ("source" TEXT, "timestamp" TEXT, "count" INTEGER, "reason" TEXT, "failed" INTEGER, "row_id" INTEGER PRIMARY KEY);
+CREATE TABLE ScrapingErrors ("source" TEXT, "timestamp" TEXT, "error" TEXT, "row_id" INTEGER PRIMARY KEY);
+CREATE TABLE DataQualityResults ("source" TEXT, "input_rows" INTEGER, "accepted" INTEGER, "removed" INTEGER, "row_id" INTEGER PRIMARY KEY);
+CREATE VIEW overview AS SELECT * FROM ProductPriceHistory;

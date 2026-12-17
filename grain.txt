@@ -1,0 +1,1 @@
+Price and availability histories use one source-specific product key per UTC day. Products keeps the latest title and category per key. Categories has one row per normalized label. Runs logs executions, errors logs individual failures and quality summarizes input by source. Keep audit tables disconnected.

@@ -1,0 +1,31 @@
+Total alert = IF(HASONEVALUE(ProductPriceHistory[source]), SUM(ProductPriceHistory[alert]))
+
+Total outlier = IF(HASONEVALUE(ProductPriceHistory[source]), SUM(ProductPriceHistory[outlier]))
+
+Total stock = IF(HASONEVALUE(ProductPriceHistory[source]), CALCULATE(SUM(ProductPriceHistory[stock]),LASTDATE(ProductPriceHistory[date])))
+
+Mean gbp = IF(HASONEVALUE(ProductPriceHistory[source]), AVERAGE(ProductPriceHistory[gbp]))
+
+Mean rating = IF(HASONEVALUE(ProductPriceHistory[source]), AVERAGE(ProductPriceHistory[rating]))
+
+Mean change = IF(HASONEVALUE(ProductPriceHistory[source]), AVERAGE(ProductPriceHistory[change]))
+
+Distinct upc = IF(HASONEVALUE(ProductPriceHistory[source]), DISTINCTCOUNT(ProductPriceHistory[upc]))
+
+Distinct category = IF(HASONEVALUE(ProductPriceHistory[source]), DISTINCTCOUNT(ProductPriceHistory[category]))
+
+Offers = IF(HASONEVALUE(ProductPriceHistory[source]), COUNTROWS(ProductPriceHistory))
+
+Median GBP = IF(HASONEVALUE(ProductPriceHistory[source]), MEDIAN(ProductPriceHistory[gbp]))
+
+Lowest GBP = IF(HASONEVALUE(ProductPriceHistory[source]), MIN(ProductPriceHistory[gbp]))
+
+Highest GBP = IF(HASONEVALUE(ProductPriceHistory[source]), MAX(ProductPriceHistory[gbp]))
+
+Unavailable = IF(HASONEVALUE(ProductPriceHistory[source]), CALCULATE([Offers],ProductPriceHistory[availability]="Sold out"))
+
+Alert rate = IF(HASONEVALUE(ProductPriceHistory[source]), DIVIDE([Total alert],[Offers]))
+
+Increases = IF(HASONEVALUE(ProductPriceHistory[source]), CALCULATE([Offers],ProductPriceHistory[change]>0))
+
+Decreases = IF(HASONEVALUE(ProductPriceHistory[source]), CALCULATE([Offers],ProductPriceHistory[change]<0))

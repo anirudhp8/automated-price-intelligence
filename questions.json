@@ -1,0 +1,12 @@
+[
+  "Which category has highest mean price?|category|avg(gbp)|Check premium mix|High base prices",
+  "Which title has highest quote?|title|max(gbp)|Check premium segment|High reference price",
+  "Which category has widest range?|category|max(gbp)-min(gbp)|Split by price band|Mixed product tiers",
+  "Which category triggers most alerts?|category|sum(alert)|Review volatile products|Random fluctuations",
+  "Which date had most unavailable offers?|date|sum(case when stock=0 then 1 else 0 end)|Check inventory feed|Low stock",
+  "Which segment dominates?|segment|count(*)|Compare product counts|Band widths",
+  "Which category has most outliers?|category|sum(outlier)|Inspect source values|Extreme quotes",
+  "Which title has steepest increase?|title|max(change)|Validate price change|Low prior quote",
+  "Which rating has most stock on average?|rating|avg(stock)|Check supply mix|Stock variation",
+  "Which title fell furthest?|title|max(-change)|Review markdowns|High prior quote"
+]
