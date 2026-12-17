@@ -1,0 +1,13 @@
+key,date,stock,availability,row_id
+Simulated-S0,2025-01-05,11,In stock,0
+Simulated-S1,2025-01-05,8,In stock,1
+Simulated-S2,2025-01-05,14,In stock,2
+Simulated-S3,2025-01-05,4,In stock,3
+Simulated-S4,2025-01-05,5,In stock,4
+Simulated-S5,2025-01-05,2,In stock,5
+Simulated-S6,2025-01-05,10,In stock,6
+Simulated-S7,2025-01-05,9,In stock,7
+Simulated-S8,2025-01-05,14,In stock,8
+Simulated-S9,2025-01-05,10,In stock,9
+Simulated-S10,2025-01-05,1,In stock,10
+Simulated-S11,2025-01-05,6,In stock,11
